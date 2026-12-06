@@ -4,176 +4,159 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA AI | Plataforma Comercial Inteligente</title>
-
+<title>NOVA AI - Panel Comercial</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080d19;color:#eef4ff}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d1525;padding:27px 18px;border-right:1px solid #202d43}
+.logo{font-size:27px;font-weight:bold;color:#37d7ff;margin-bottom:8px}
+.subtitle{font-size:11px;color:#8192ac;margin-bottom:40px;letter-spacing:2px}
+.menu-title{font-size:11px;color:#687a96;margin:25px 10px 12px}
+.menu a{display:block;text-decoration:none;color:#aab8ce;padding:14px 12px;border-radius:8px;margin:5px 0;font-size:14px}
+.menu a:hover,.menu a.active{background:#15304a;color:#40d8ff}
+.main{flex:1;padding:30px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px}
+.top h1{font-size:25px}
+.user{background:#142238;padding:12px 17px;border-radius:9px;color:#42d8ff;font-size:13px}
+.welcome{background:linear-gradient(110deg,#102b48,#12203b,#17204b);border:1px solid #244c70;border-radius:16px;padding:32px;margin-bottom:28px}
+.welcome h2{font-size:27px;margin-bottom:12px}
+.welcome p{color:#b0c0d6;line-height:1.6}
+.welcome strong{color:#43dcff}
+.section-title{font-size:18px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:30px}
+.card{background:#101a2b;border:1px solid #23344d;border-radius:13px;padding:22px}
+.card small{color:#8fa1bb}
+.card h3{font-size:27px;margin:15px 0 8px}
+.card span{font-size:12px;color:#3dd6b2}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.panel{background:#101a2b;border:1px solid #23344d;border-radius:13px;padding:24px}
+.panel h3{margin-bottom:20px}
+.activity{padding:14px 0;border-bottom:1px solid #25344a;color:#aebdd2;font-size:14px}
+.activity:last-child{border:0}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quick a{background:#172841;color:#43d9ff;text-decoration:none;padding:18px 12px;border-radius:9px;text-align:center;font-size:13px}
+.quick a:hover{background:#214466}
+footer{text-align:center;color:#71829b;padding:35px 10px;font-size:12px}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.layout{display:block}
+.sidebar{width:100%;padding:18px}
+.subtitle{margin-bottom:15px}
+.menu{display:flex;overflow-x:auto;gap:5px}
+.menu-title{display:none}
+.menu a{white-space:nowrap}
+.main{padding:18px}
+.top h1{font-size:19px}
+.welcome{padding:23px}
+.grid{grid-template-columns:1fr}
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #080b16;
-  color: white;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 25px 8%;
-  border-bottom: 1px solid #202943;
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: bold;
-  color: #46d9ff;
-  letter-spacing: 2px;
-}
-
-nav a {
-  color: #c6d2e5;
-  text-decoration: none;
-  margin-left: 25px;
-}
-
-.hero {
-  text-align: center;
-  padding: 110px 20px;
-  background: radial-gradient(circle at center, #142a50, #080b16 65%);
-}
-
-.hero h1 {
-  font-size: clamp(40px, 7vw, 65px);
-  margin-bottom: 20px;
-}
-
-.hero h1 span {
-  color: #46d9ff;
-}
-
-.hero p {
-  color: #a9b6ca;
-  font-size: 18px;
-  line-height: 1.7;
-  max-width: 650px;
-  margin: auto;
-}
-
-.btn {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 15px 30px;
-  background: #20bce9;
-  color: #07101e;
-  text-decoration: none;
-  font-weight: bold;
-  border-radius: 8px;
-}
-
-.section {
-  padding: 65px 8%;
-  text-align: center;
-}
-
-.section h2 {
-  font-size: 32px;
-  margin-bottom: 35px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-}
-
-.card {
-  background: #111a2d;
-  border: 1px solid #263957;
-  border-radius: 14px;
-  padding: 30px 20px;
-}
-
-.card h3 {
-  color: #46d9ff;
-  margin-bottom: 15px;
-}
-
-.card p {
-  color: #a9b6ca;
-  line-height: 1.6;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  border-top: 1px solid #202943;
-  color: #8292aa;
-}
-
+@media(max-width:380px){.stats{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
+<div class="layout">
+<aside class="sidebar">
+<div class="logo">✦ NOVA AI</div>
+<div class="subtitle">SMART BUSINESS PLATFORM</div>
+<div class="menu-title">MENÚ PRINCIPAL</div>
+<nav class="menu">
+<a class="active" href="#inicio">⌂ Inicio</a>
+<a href="#estadisticas">▦ Estadísticas</a>
+<a href="#clientes">♙ Clientes</a>
+<a href="#ventas">▤ Ventas</a>
+<a href="#productos">◇ Productos</a>
+<a href="#asistente">✧ Asistente IA</a>
+</nav>
+<div class="menu-title">SISTEMA</div>
+<nav class="menu">
+<a href="#configuracion">⚙ Configuración</a>
+</nav>
+</aside>
 
-<header>
-  <div class="logo">NOVA AI</div>
-  <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+<main class="main" id="inicio">
+<header class="top">
+<h1>Panel principal</h1>
+<div class="user">✦ NOVA AI</div>
 </header>
 
-<section class="hero" id="inicio">
-  <h1>El futuro comercial es <span>NOVA AI</span></h1>
-  <p>
-    Impulsa tu negocio con inteligencia artificial,
-    tecnología y herramientas comerciales inteligentes.
-    Lleva tus ideas al siguiente nivel.
-  </p>
-  <a href="#servicios" class="btn">Explorar plataforma</a>
+<section class="welcome">
+<h2>Bienvenido a <strong>NOVA AI</strong></h2>
+<p>Tu espacio de gestión comercial inteligente.<br>
+Organiza tu negocio, administra tus clientes y descubre nuevas oportunidades.</p>
 </section>
 
-<section class="section" id="servicios">
-  <h2>Nuestras herramientas</h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>Inteligencia Artificial</h3>
-      <p>Herramientas inteligentes para apoyar tus actividades comerciales.</p>
-    </div>
-
-    <div class="card">
-      <h3>Gestión Comercial</h3>
-      <p>Organiza clientes, oportunidades y procesos de negocio.</p>
-    </div>
-
-    <div class="card">
-      <h3>Automatización</h3>
-      <p>Optimiza tareas y mejora la productividad de tu empresa.</p>
-    </div>
-
-    <div class="card">
-      <h3>Análisis de Datos</h3>
-      <p>Visualiza información para tomar mejores decisiones.</p>
-    </div>
-
-  </div>
+<h2 class="section-title" id="estadisticas">Resumen comercial</h2>
+<section class="stats">
+<div class="card">
+<small>Clientes registrados</small>
+<h3>0</h3>
+<span>Comienza a registrar clientes</span>
+</div>
+<div class="card">
+<small>Ventas realizadas</small>
+<h3>0</h3>
+<span>Control de tus ventas</span>
+</div>
+<div class="card">
+<small>Productos</small>
+<h3>0</h3>
+<span>Administra tu inventario</span>
+</div>
+<div class="card">
+<small>Ingresos</small>
+<h3>$0.00</h3>
+<span>Resumen de ingresos</span>
+</div>
 </section>
 
-<section class="section" id="contacto">
-  <h2>Bienvenido a NOVA AI</h2>
-  <p>La innovación comercial comienza aquí.</p>
+<section class="grid">
+<div class="panel">
+<h3>Actividad reciente</h3>
+<div class="activity">✦ Bienvenido a tu nueva plataforma NOVA AI</div>
+<div class="activity">◇ Tu espacio de productos está preparado</div>
+<div class="activity">♙ Tu gestión de clientes está preparada</div>
+<div class="activity">▤ Tu módulo de ventas está preparado</div>
+</div>
+
+<div class="panel">
+<h3>Accesos rápidos</h3>
+<div class="quick">
+<a href="#clientes">♙ Clientes</a>
+<a href="#ventas">▤ Ventas</a>
+<a href="#productos">◇ Productos</a>
+<a href="#asistente">✧ Inteligencia AI</a>
+</div>
+</div>
 </section>
 
-<footer>
-  © 2026 NOVA AI. Todos los derechos reservados.
-</footer>
+<section class="panel" id="clientes" style="margin-top:20px">
+<h3>Gestión de clientes</h3>
+<p style="color:#91a5c0">Próximamente podrás registrar y administrar tus clientes.</p>
+</section>
 
+<section class="panel" id="ventas" style="margin-top:20px">
+<h3>Gestión de ventas</h3>
+<p style="color:#91a5c0">Aquí construiremos el control de tus operaciones comerciales.</p>
+</section>
+
+<section class="panel" id="productos" style="margin-top:20px">
+<h3>Productos</h3>
+<p style="color:#91a5c0">Aquí construiremos tu catálogo de productos.</p>
+</section>
+
+<section class="panel" id="asistente" style="margin-top:20px">
+<h3>✧ Asistente NOVA AI</h3>
+<p style="color:#91a5c0">El asistente inteligente se conectará en una siguiente etapa.</p>
+</section>
+
+<section class="panel" id="configuracion" style="margin-top:20px">
+<h3>Configuración</h3>
+<p style="color:#91a5c0">Próximamente configuraremos tu plataforma.</p>
+</section>
+
+<footer>© 2026 NOVA AI · SMART BUSINESS PLATFORM</footer>
+</main>
+</div>
 </body>
 </html>
